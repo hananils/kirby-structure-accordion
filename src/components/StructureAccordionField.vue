@@ -469,7 +469,7 @@ export default {
         this.$events.on('content.publish', this.publish);
     },
 
-    destroyed() {
+    unmounted() {
         this.$events.off('content.publish', this.publish);
     },
 
@@ -707,7 +707,12 @@ export default {
          * Synchronizes languages when a version got published.
          */
         publish() {
-            window.panel.api.get(this.endpoints.field + '/synchronize');
+            window.panel.api.get(
+                this.endpoints.field + '/synchronize',
+                null,
+                null,
+                true
+            );
         },
 
         /**
