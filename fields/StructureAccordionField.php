@@ -86,14 +86,14 @@ class StructureAccordionField extends InputField implements ProvidesNestedForm
         }
 
         // Make sure original language has UUIDs for all items
-        if (kirby()->language()->isDefault()) {
+        if (!kirby()->multilang() || kirby()->language()->isDefault()) {
             $items = array_map([$this, 'ensureUuids'], $items);
         }
 
         // Normalize translations:
         // Using primary language as base, matching translations by UUID,
         // ignoring translated item without matching original.
-        if (!kirby()->language()->isDefault()) {
+        if (kirby()->multilang() && !kirby()->language()->isDefault()) {
             $primary = $this->model()
                 ->content('default')
                 ->get($this->name)
@@ -293,6 +293,10 @@ class StructureAccordionField extends InputField implements ProvidesNestedForm
 
     public function synchronize()
     {
+        if (!kirby()->multilang()) {
+            return true;
+        }
+
         $page = $this->model();
         $primary = $page->content('default')->get($this->name)->yaml();
 
