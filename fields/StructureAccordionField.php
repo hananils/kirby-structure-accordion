@@ -374,7 +374,7 @@ class StructureAccordionField extends InputField implements ProvidesNestedForm
                     return trim(
                         strip_tags(
                             Str::template($template, [
-                                'item' => new Content($item)
+                                'item' => new Content($item, $this->model())
                             ])
                         )
                     );
