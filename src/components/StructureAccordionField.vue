@@ -335,7 +335,7 @@ export default {
          * Returns true if the user is currently editing a secondary languages.
          */
         isTranslation() {
-            return !panel.language.isDefault;
+            return panel.multilang && !panel.language.isDefault;
         },
 
         /**
