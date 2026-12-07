@@ -166,7 +166,7 @@ export default {
 </script>
 
 <style>
-.k-dialog-body > header {
+.k-dialog-body:has(.k-structure-accordion-edit) > header {
     --negative-dialog-padding: calc(-1 * var(--dialog-padding));
 
     display: grid;
