@@ -449,7 +449,7 @@ export default {
         padding: 0.5rem 0.8rem 1.3rem;
     }
 
-    .k-grid {
+    .k-fieldset > .k-grid {
         gap: var(--spacing-6);
     }
 
