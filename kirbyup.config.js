@@ -6,6 +6,6 @@ const currentDir = fileURLToPath(new URL('.', import.meta.url));
 
 export default defineConfig({
     alias: {
-        '@/': `${resolve(currentDir, '../../../kirby/panel/src')}/`
+        '@/': `${resolve(currentDir, '../../kirby/panel/src')}/`
     }
 });
